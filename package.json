@@ -8,7 +8,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "node tests/migration.js && node tests/loyalty.js && node tests/availability.js && node tests/booking.js && node tests/products.js && node tests/pdf.js && node tests/sms.js && node tests/run.js",
+    "test": "node tests/open-status.js && node tests/migration.js && node tests/loyalty.js && node tests/availability.js && node tests/booking.js && node tests/products.js && node tests/pdf.js && node tests/sms.js && node tests/run.js",
     "test:http": "node tests/run.js",
     "test:sms": "node tests/sms.js",
     "sms-check": "node scripts/sms-check.js",

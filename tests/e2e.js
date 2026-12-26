@@ -136,7 +136,7 @@ function settingsForm(over = {}) {
   ok('has a call-to-book button', r.text.includes('Pokličite za termin'));
   ok('phone is a tel: link', r.text.includes('href="tel:031123456"'));
   ok('lists service with duration and price',
-    r.text.includes('Žensko striženje') && r.text.includes('45 min') && r.text.includes('€25.00'));
+    r.text.includes('Žensko striženje') && r.text.includes('45 min') && r.text.includes('25,00\u00a0€'));
   ok('shows all weekdays', ['Ponedeljek', 'Torek', 'Sreda', 'Četrtek', 'Petek', 'Sobota', 'Nedelja']
     .every((d) => r.text.includes(d)));
   ok('Sunday closed', /Nedelja[\s\S]{0,160}Zaprto/.test(r.text));
@@ -601,8 +601,8 @@ function settingsForm(over = {}) {
     const want = n === 1 ? 'storitev' : n === 2 ? 'storitvi' : n === 3 || n === 4 ? 'storitve' : 'storitev';
     ok('price list counts services in the right form', m && m[2] === want, m && m[0]);
   }
-  ok('without online booking the CTA does not offer a calendar',
-    !r.text.includes('Poglejte, kaj je prosto.') && r.text.includes('Pokličite nas.'));
+  ok('without online booking nothing offers a calendar',
+    !r.text.includes('Poglejte, kaj je prosto.') && !r.text.includes('href="/narocanje" class="button"'));
   ok('no salon-specific notes when none are set',
     !r.text.includes('Vinka Cajnka') && !r.text.includes('Wi-Fi'));
 

@@ -11,7 +11,7 @@
 <div class="booking-summary">
   <strong><%= service.name %></strong><br>
   <%= util.formatDate(date) %> ob <%= util.formatTime(startMin) %><br>
-  <%= util.fullName(employee) %> · <%= util.formatMoney(service.price_cents) %>
+  <%= util.fullName(employee) %> · <%= util.formatPrice(service.price_cents) %>
 </div>
 
 <% if (error) { %><div class="booking-error" role="alert"><%= error %></div><% } %>

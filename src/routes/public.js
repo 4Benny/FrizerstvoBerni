@@ -4,7 +4,7 @@ const express = require('express');
 const services = require('../repo/services');
 const settings = require('../settings');
 const booking = require('../booking');
-const util = require('../util');
+const { openStatus, nowInSlovenia } = require('../open-status');
 
 const router = express.Router();
 
@@ -14,7 +14,8 @@ const router = express.Router();
  */
 router.get('/', (req, res) => {
   const hours = settings.openingHoursList();
-  const today = util.dayOfWeek(util.todayIso());
+  // Slovenian time, not the server's: "today" and "open now" follow the salon's clock.
+  const now = nowInSlovenia();
   const values = res.locals.settings;
 
   res.render('public/home', {
@@ -23,7 +24,8 @@ router.get('/', (req, res) => {
     writtenCards: settings.serviceCards(values),
     services: services.active(),
     bookingEnabled: booking.isEnabled(),
-    hours: hours.map((day) => ({ ...day, isToday: day.day === today })),
+    hours: hours.map((day) => ({ ...day, isToday: day.day === now.day })),
+    status: openStatus(settings.openingHours(), now),
   });
 });
 

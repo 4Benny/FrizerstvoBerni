@@ -9,6 +9,12 @@ function formatMoney(cents) {
   return '€' + (n / 100).toFixed(2);
 }
 
+/** Prices as customers read them in Slovenia: "25,00 €". The staff area keeps formatMoney. */
+const PRICE_SL = new Intl.NumberFormat('sl-SI', { style: 'currency', currency: 'EUR' });
+function formatPrice(cents) {
+  return PRICE_SL.format((Number(cents) || 0) / 100);
+}
+
 /** Accepts "25", "25.5", "25,50", "€25.50" -> cents. Returns null if unusable. */
 function parseMoney(input) {
   if (input === null || input === undefined) return null;
@@ -221,6 +227,7 @@ function boolInt(value) {
 
 module.exports = {
   formatMoney,
+  formatPrice,
   parseMoney,
   parseTime,
   formatTime,

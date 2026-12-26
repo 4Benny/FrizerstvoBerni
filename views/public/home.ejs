@@ -90,7 +90,7 @@
           const count = g.items.length;
           return {
             title: g.name,
-            text: count + ' ' + plural(count, SERVICE_FORMS) + (from !== null ? ', od ' + util.formatMoney(from) : '') + '.',
+            text: count + ' ' + plural(count, SERVICE_FORMS) + (from !== null ? ', od ' + util.formatPrice(from) : '') + '.',
             image: '',
             points: g.items.slice(0, 3).map(function (s) { return s.name; }),
           };
@@ -102,19 +102,9 @@
   const priceId = hasCards ? 'cenik' : 'services';
 
   const icons = {
-    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
-    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
-    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
-    phone: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>',
-    scissors: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M20 4 8.1 15.9"/></svg>',
-    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>',
-    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
-    arrowUpRight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>',
-    menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
-    drop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3.6 4 6 7 6 10a6 6 0 0 1-12 0c0-3 2.4-6 6-10z"/></svg>',
-    sparkle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.8L18.7 9l-4.8 1.9L12 15.7l-1.9-4.8L5.3 9l4.8-1.2L12 3z"/><path d="M5.5 16.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/></svg>',
-    users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.2 2.7-5.2 6-5.2s6 2 6 5.2"/><path d="M16.5 5.2a3.2 3.2 0 0 1 0 6.1M18 20c0-2.6-.9-4.3-2.4-5.3"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+    phone: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>',
+    menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   };
 %><!doctype html>
 <html lang="sl">
@@ -122,12 +112,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><%= settings.salon_name %><%= settings.city ? ' · ' + settings.city : '' %></title>
-<meta name="description" content="<%= settings.slogan || settings.salon_name %>">
+<meta name="description" content="<%= [settings.slogan || settings.salon_name, settings.address, settings.city].filter(Boolean).join(', ') %>">
 <meta name="theme-color" content="#d10080">
 <% if (settings.emblem_url) { %><link rel="icon" href="<%= settings.emblem_url %>"><% } %>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/css/public.css?v=<%= assetVersion %>">
 </head>
 <body>
@@ -166,9 +153,9 @@
           </a>
         <% } %>
         <% if (bookingEnabled) { %>
-          <a href="<%= bookHref %>" class="button is-ink">Naročite se</a>
+          <a href="<%= bookHref %>" class="button">Naročite se</a>
         <% } else if (phoneDigits) { %>
-          <a href="tel:<%= phoneDigits %>" class="button is-ink">Pokličite za termin</a>
+          <a href="tel:<%= phoneDigits %>" class="button">Pokličite za termin</a>
         <% } %>
         <button class="menu-button" id="menu-button" type="button"
                 aria-label="Odpri meni" aria-expanded="false" aria-controls="nav-menu">
@@ -186,11 +173,6 @@
     <div class="padding-global"><div class="container-large"><div class="padding-section-large">
       <div class="hero">
         <div class="hero_content">
-          <% if (settings.city || settings.address) { %>
-            <span class="tagline">
-              <%= [settings.address, settings.city].filter(Boolean).join(' · ') %>
-            </span>
-          <% } %>
           <h1><%= settings.hero_heading || settings.salon_name %></h1>
           <% if (settings.slogan) { %>
             <p class="text-size-large text-color-muted">
@@ -214,9 +196,11 @@
             <% } %>
           </div>
 
-          <% if (openRun || today) { %>
+          <% if (status) { %>
+            <%# Live, in Slovenian time: the first thing a passer-by wants to know. %>
+            <p class="hero_status<%= status.open ? ' is-open' : '' %>"><span aria-hidden="true"></span><%= status.text %></p>
+          <% } else if (openRun || today) { %>
             <p class="hero_trust">
-              <%- icons.clock %>
               <% if (openRun) { %>
                 Odprto od <%= openRun.first %> do <%= openRun.last %>.
               <% } %>
@@ -226,6 +210,12 @@
                 Danes zaprto.
               <% } %>
             </p>
+          <% } %>
+          <% if (status && openRun) { %>
+            <p class="hero_address">Odprto od <%= openRun.first %> do <%= openRun.last %>.</p>
+          <% } %>
+          <% if (settings.address || settings.city) { %>
+            <p class="hero_address"><%= [settings.address, settings.city].filter(Boolean).join(', ') %></p>
           <% } %>
         </div>
         <% if (heroImage) { %>
@@ -243,16 +233,10 @@
   <% if (highlights.length) { %>
     <section class="background-color-alt">
       <div class="padding-global"><div class="container-large"><div class="padding-section-medium">
-        <%
-          // Written in Nastavitve → Poudarki na spletni strani. The marks are
-          // decorative only — there is nothing in free text to match an icon
-          // against, so they simply rotate.
-          const highlightMarks = [icons.calendar, icons.sparkle, icons.pin, icons.drop];
-        %>
+        <%# Written in Nastavitve → Poudarki na spletni strani. Text only: icons that just rotate say nothing. %>
         <ul class="facts_list">
           <% highlights.forEach(function (item, i) { %>
             <li class="facts_item">
-              <span class="facts_icon"><%- highlightMarks[i % highlightMarks.length] %></span>
               <div>
                 <h3><%= item.title %></h3>
                 <% if (item.text) { %><p><%= item.text %></p><% } %>
@@ -270,8 +254,7 @@
       <div class="padding-global"><div class="container-large"><div class="padding-section-large">
         <div class="about_grid">
           <div class="heading-info">
-            <span class="tagline">O nas</span>
-            <h2><%= settings.salon_name %></h2>
+            <h2>O nas</h2>
           </div>
           <div class="prose">
             <% settings.about.split(/\n\s*\n/).forEach(function (para) {
@@ -292,8 +275,7 @@
   <% if (hasCards) { %>
     <section id="services">
       <div class="padding-global"><div class="container-large"><div class="padding-section-large">
-        <div class="heading-info text-align-center">
-          <span class="tagline">Storitve</span>
+        <div class="heading-info">
           <h2><%= cards.map(function (c) { return c.title; }).join(', ') %></h2>
           <%
             // The categories the three cards do not cover, named so a customer
@@ -311,7 +293,7 @@
               .join(', ')
               .replace(/, ([^,]*)$/, ' in $1');
           %>
-          <p class="text-color-muted max-width-medium margin-center">
+          <p class="text-color-muted max-width-medium">
             Ob vsaki storitvi sta izpisana trajanje in cena.
             <% if (restList) { %>
               <%= restList %> <%= restGroups.length === 1 ? 'je' : 'so' %> v
@@ -322,33 +304,26 @@
           </p>
         </div>
         <div class="services_list">
-          <%
-            // Decorative only, for cards with no picture of their own: free text
-            // gives nothing to match an icon against, so the marks just rotate.
-            const cardMarks = [icons.scissors, icons.drop, icons.sparkle];
-          %>
           <% cards.forEach(function (card, i) { %>
             <article class="service-card">
               <% if (card.image) { %>
                 <figure class="service-card_media is-photo">
                   <img src="<%= card.image %>" alt="<%= card.title %>" loading="lazy">
                 </figure>
-              <% } else { %>
-                <div class="service-card_media"><%- cardMarks[i % cardMarks.length] %></div>
               <% } %>
               <h3><%= card.title %></h3>
               <% if (card.text) { %><p><%= card.text %></p><% } %>
               <% if (card.points.length) { %>
                 <ul class="service-card_checks">
                   <% card.points.forEach(function (point) { %>
-                    <li><%- icons.check %><%= point %></li>
+                    <li><%= point %></li>
                   <% }); %>
                 </ul>
               <% } %>
               <% if (bookingEnabled) { %>
-                <a href="<%= bookHref %>" class="service-card_link">Naročite se <%- icons.arrow %></a>
+                <a href="<%= bookHref %>" class="service-card_link">Naročite se</a>
               <% } else { %>
-                <a href="#<%= priceId %>" class="service-card_link">Cene in trajanja <%- icons.arrow %></a>
+                <a href="#<%= priceId %>" class="service-card_link">Cene in trajanja</a>
               <% } %>
             </article>
           <% }); %>
@@ -360,18 +335,17 @@
   <!-- ---------------------------------------------------------- cenik -->
   <section id="<%= priceId %>" class="background-color-alt">
     <div class="padding-global"><div class="container-large"><div class="padding-section-large">
-      <div class="heading-info text-align-center">
-        <span class="tagline">Cenik</span>
+      <div class="heading-info">
         <h2>Cene in trajanja storitev</h2>
         <% if (services.length) { %>
-          <p class="text-color-muted max-width-medium margin-center">
+          <p class="text-color-muted max-width-medium">
             <%= services.length %> <%= plural(services.length, SERVICE_FORMS) %><% if (namedGroups.length > 1) { %> v
             <%= namedGroups.length %> sklopih<% } %>, s trajanjem in ceno.
           </p>
         <% } %>
       </div>
       <% if (!services.length) { %>
-        <p class="pricing_note text-align-center">
+        <p class="pricing_note">
           Za trenutni cenik nas prosim <% if (phoneDigits) { %><a href="tel:<%= phoneDigits %>">pokličite</a><% } else { %>pokličite<% } %>.
         </p>
       <% } else { %>
@@ -388,7 +362,7 @@
                     </p>
                   </div>
                   <% if (s.price_cents > 0) { %>
-                    <span class="pricing_price"><%= util.formatMoney(s.price_cents) %></span>
+                    <span class="pricing_price"><%= util.formatPrice(s.price_cents) %></span>
                   <% } else { %>
                     <span class="pricing_price is-quote">po dogovoru</span>
                   <% } %>
@@ -413,10 +387,11 @@
   <!-- --------------------------------------------------- kako poteka -->
   <section id="kako-poteka">
     <div class="padding-global"><div class="container-large"><div class="padding-section-large">
-      <div class="heading-info text-align-center">
-        <span class="tagline">Kako poteka naročanje</span>
-        <h2>Trije koraki do termina</h2>
+      <div class="process">
+      <div class="heading-info">
+        <h2>Kako poteka naročanje</h2>
       </div>
+      <div>
       <% if (bookingEnabled) { %>
         <ol class="process_list">
           <li class="process_item">
@@ -462,19 +437,19 @@
           </div>
         <% } %>
       <% } %>
+      </div>
+      </div>
     </div></div></div>
   </section>
 
   <!-- ------------------------------------- delovni čas in kontakt -->
   <section id="contact" class="background-color-alt">
     <div class="padding-global"><div class="container-large"><div class="padding-section-large">
-      <div class="heading-info text-align-center">
-        <span class="tagline">Kdaj in kje</span>
-        <h2>Odpiralni čas in kje nas najdete</h2>
+      <div class="heading-info">
+        <h2>Odpiralni čas in kontakt</h2>
       </div>
       <div class="contact_list">
         <div class="contact_item" id="hours">
-          <span class="contact_icon"><%- icons.clock %></span>
           <div>
             <h3>Odpiralni čas</h3>
             <ul class="contact_hours">
@@ -494,7 +469,6 @@
 
         <% if (settings.address || settings.city) { %>
           <div class="contact_item">
-            <span class="contact_icon"><%- icons.pin %></span>
             <div>
               <h3>Kje smo</h3>
               <p><%= settings.address %><% if (settings.address && settings.city) { %><br><% } %><%= settings.city %></p>
@@ -510,7 +484,6 @@
 
         <% if (phoneDigits || settings.email) { %>
           <div class="contact_item">
-            <span class="contact_icon"><%- icons.mail %></span>
             <div>
               <h3>Stik</h3>
               <p>
@@ -527,7 +500,6 @@
 
         <% if (settings.instagram || settings.facebook || settings.other_link) { %>
           <div class="contact_item">
-            <span class="contact_icon"><%- icons.users %></span>
             <div>
               <h3>Sledite nam</h3>
               <p class="contact_links">
@@ -544,49 +516,14 @@
     </div></div></div>
   </section>
 
-  <!-- ------------------------------------------------------------ cta -->
-  <section>
-    <div class="padding-global"><div class="container-large"><div class="padding-section-large">
-      <div class="cta_inner">
-        <%
-          // "Poglejte, kaj je prosto" only holds when there is a calendar to
-          // look at; otherwise the heading says what the visitor can do.
-        %>
-        <h2><span>Termin še ta teden?</span>
-          <% if (bookingEnabled) { %>Poglejte, kaj je prosto.<% } else if (phoneDigits) { %>Pokličite nas.<% } else { %>Oglasite se pri nas.<% } %></h2>
-        <p class="text-size-large text-color-muted">
-          <% if (bookingEnabled && phoneDigits) { %>
-            V spletnem koledarju vidite proste ure, lahko pa tudi <a href="tel:<%= phoneDigits %>">pokličete <%= settings.phone %></a>.
-          <% } else if (bookingEnabled) { %>
-            V spletnem koledarju vidite proste ure.
-          <% } else if (phoneDigits) { %>
-            Skupaj poiščemo uro, ki vam ustreza.
-          <% } else { %>
-            V salonu se dogovorimo za termin, ki vam ustreza.
-          <% } %>
-        </p>
-        <% if (bookingEnabled) { %>
-          <a href="<%= bookHref %>" class="button"><%- icons.calendar %>Naročite se na termin</a>
-        <% } else if (phoneDigits) { %>
-          <a href="tel:<%= phoneDigits %>" class="button"><%- icons.phone %>Pokličite <%= settings.phone %></a>
-        <% } %>
-      </div>
-    </div></div></div>
-  </section>
 
 </main>
 
 <!-- ------------------------------------------------------------- footer -->
 <footer class="site-foot">
   <div class="padding-global"><div class="container-large"><div class="padding-section-large">
-    <% if (phoneDigits) { %>
-      <span class="site-foot_label">Naročanje tudi po telefonu</span>
-      <a class="site-foot_big" href="tel:<%= phoneDigits %>">
-        <%= settings.phone %><%- icons.arrowUpRight %>
-      </a>
-    <% } %>
 
-    <div class="site-foot_cols">
+    <div class="site-foot_cols is-first">
       <div class="site-foot_about">
         <a class="brand" href="#home" aria-label="<%= settings.salon_name %>">
           <% if (settings.logo_url) { %>
@@ -630,6 +567,19 @@
     </div>
   </div></div></div>
 </footer>
+
+<% if (bookingEnabled || phoneDigits) { %>
+  <%# Phones: the main action stays under the thumb (Fitts). Hidden from tablets up. %>
+  <nav class="action-bar" aria-label="Hitra dejanja">
+    <% if (bookingEnabled) { %>
+      <a href="<%= bookHref %>" class="button">Naročite se</a>
+      <% if (phoneDigits) { %><a href="tel:<%= phoneDigits %>" class="button is-secondary">Pokličite</a><% } %>
+    <% } else { %>
+      <a href="tel:<%= phoneDigits %>" class="button">Pokličite</a>
+      <% if (settings.map_url) { %><a href="<%= settings.map_url %>" class="button is-secondary" target="_blank" rel="noopener">Zemljevid</a><% } %>
+    <% } %>
+  </nav>
+<% } %>
 
 </div>
 

@@ -5,7 +5,7 @@
 </ol>
 
 <h1 class="booking-title"><%= service.name %></h1>
-<p class="booking-sub"><%= service.duration_min %> min · <%= util.formatMoney(service.price_cents) %></p>
+<p class="booking-sub"><%= service.duration_min %> min · <%= util.formatPrice(service.price_cents) %></p>
 
 <form class="booking-filter" method="get" action="/narocanje/termin">
   <input type="hidden" name="service" value="<%= service.id %>">
