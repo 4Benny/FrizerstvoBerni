@@ -23,11 +23,10 @@ Aplikacija teče na brezplačnem strežniku Oracle Cloud in je dosegljiva na
 Stran se seli s `salon.dormy.si` na **`salon.studentko.si`**. Koda nikjer ne
 uporablja imena domene, zato se spremenita samo DNS in nginx.
 
-**Stanje 26. 12. 2026:** koraki 1, 3 in 4 so narejeni (DNS zapis je Proxied,
-preusmeritev s salon.dormy.si deluje), stran se že odpira na novi domeni. Ker je
-Cloudflare v načinu Full, deluje tudi s starim potrdilom na strežniku. **Ostane
-korak 2** (nova koda in potrdilo za novo ime); pred certbotom zapis začasno
-preklopite na DNS only in ga potem vrnite na Proxied.
+**Stanje 26. 12. 2026: selitev je končana.** Vsi koraki so narejeni: zapis je
+Proxied, salon.dormy.si preusmerja, strežnik ima novo kodo in potrdilo Let's
+Encrypt za salon.studentko.si (staro za salon.dormy.si ostane, ni v rabi). Pri
+vsakem ponovnem certbotu (obnova gre samodejno) zapisa ni treba spreminjati.
 
 1. **Cloudflare, zona `studentko.si` → DNS:** zapis `A`, ime `salon`, vrednost
    `193.122.61.104`, najprej **DNS only** (siv oblaček), da certbot lahko
