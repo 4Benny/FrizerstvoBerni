@@ -297,7 +297,8 @@ p { margin: 0; }
 .hero_status span { width: .55rem; height: .55rem; border-radius: 50%; background: var(--c-border); flex: none; }
 .hero_status.is-open { color: var(--c-good); }
 .hero_status.is-open span { background: var(--c-good); }
-.hero_address { margin-top: .5rem; font-size: .9375rem; color: var(--c-muted); }
+.hero_content > .hero_status { margin-bottom: 0; }
+.hero_content > .hero_address { margin: .35rem 0 0; font-size: .9375rem; color: var(--c-muted); }
 @media (max-width: 991px) { .hero { grid-template-columns: 1fr; gap: 3rem; } }
 
 /* ----------------------------------------------------- quick facts strip */
@@ -412,27 +413,57 @@ p { margin: 0; }
 
 /* --------------------------------------------------------------- contact */
 
-.contact_list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: 1px;
-  background: var(--c-border);
+.contact_grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 1.5rem; align-items: start; }
+@media (max-width: 860px) { .contact_grid { grid-template-columns: 1fr; } }
+
+/* Opening hours: one day per row, today marked, live status on top. */
+.hours_card {
+  padding: 1.75rem;
+  background: var(--c-white);
   border: 1px solid var(--c-border);
   border-radius: var(--r-lg);
-  overflow: hidden;
 }
-.contact_item { display: flex; gap: 1.125rem; height: 100%; padding: 2.25rem 2rem; background: var(--c-white); }
-.contact_item > div { flex: 1; }
-.contact_item h3 { font-size: 1rem; margin-bottom: .625rem; }
-.contact_item p, .contact_item li { font-size: .9375rem; line-height: 1.7; }
-.contact_item a:hover { color: var(--c-primary); }
-.contact_hours { display: grid; gap: .25rem; margin: 0; padding: 0; list-style: none; }
-.contact_hours li { display: flex; justify-content: space-between; gap: 1rem; }
-.contact_hours strong { color: var(--c-ink); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.contact_hours .is-today, .contact_hours .is-today strong { color: var(--c-primary); font-weight: 700; }
-.contact_links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
-.contact_map { display: inline-block; margin-top: .5rem; font-weight: 600; color: var(--c-primary); text-decoration: underline; }
+.hours_card h3 { font-size: 1.0625rem; }
+.hours_card .hero_status { margin: .5rem 0 1rem; font-size: .9375rem; }
+.hours_list { margin: 0; padding: 0; list-style: none; }
+.hours_list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .65rem .75rem;
+  margin: 0 -.75rem;
+  border-top: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  font-size: .9688rem;
+}
+.hours_list li:first-child { border-top: 0; }
+.hours_list strong { color: var(--c-ink); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hours_list li.is-today { background: var(--c-primary-soft); border-top-color: transparent; }
+.hours_list li.is-today + li { border-top-color: transparent; }
+.hours_list li.is-today span, .hours_list li.is-today strong { color: var(--c-primary-dark); font-weight: 700; }
+.hours_list em { margin-left: .35rem; font-style: normal; font-size: .75rem; font-weight: 600; color: var(--c-primary); }
 
+/* Contact rows: icon, small label, the value itself. Whole row is the link. */
+.contact_rows { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.contact_row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  color: var(--c-ink);
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms var(--ease);
+}
+a.contact_row:hover { border-color: var(--c-primary-line); background: #fff; }
+a.contact_row:active { transform: scale(.985); }
+.contact_row small { display: block; font-size: .8125rem; color: var(--c-muted); line-height: 1.3; }
+.contact_row strong { display: block; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.contact_row.is-note { font-size: .9375rem; color: var(--c-text); }
+.contact_ic { display: grid; place-items: center; flex: none; width: 1.5rem; height: 1.5rem; color: var(--c-primary); }
+.contact_ic svg { width: 1.375rem; height: 1.375rem; transition: transform 200ms var(--ease); }
+a.contact_row:hover .contact_ic svg { transform: scale(1.12); }
 
 /* ---------------------------------------------------------------- footer */
 
@@ -449,6 +480,12 @@ p { margin: 0; }
 .site-foot_title { margin-bottom: 1rem; font-weight: 600; color: var(--c-ink); }
 .site-foot_links { display: grid; gap: .875rem; margin: 0; padding: 0; list-style: none; font-size: .9688rem; }
 .site-foot_links a:hover { color: var(--c-primary); }
+.site-foot_links.has-icons a { display: inline-flex; align-items: center; gap: .6rem; transition: color 150ms ease; }
+.site-foot_links.has-icons svg { width: 1.05rem; height: 1.05rem; flex: none; color: var(--c-primary); }
+.site-foot_hours { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; font-size: .9375rem; max-width: 17rem; }
+.site-foot_hours li { display: flex; justify-content: space-between; gap: 1rem; }
+.site-foot_hours li span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--c-ink); }
+.site-foot_hours li.is-today { color: var(--c-primary-dark); font-weight: 600; }
 .site-foot_about p { font-size: .9688rem; max-width: 26rem; }
 .site-foot_about .brand { margin-bottom: 1.25rem; }
 .site-foot_bottom {
@@ -685,8 +722,40 @@ p { margin: 0; }
   .action-bar .button { flex: 1; padding: .875rem 1rem; }
 }
 
+/* ---------------------------------------------------------------- motion */
+
+/* One entrance for the first screen, staggered; then sections rise gently as they
+   scroll in (only where the browser supports scroll-driven animations). Only
+   opacity and transform move, and nothing moves under reduced motion. */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes settle { from { opacity: 0; transform: scale(.97); } }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(13, 107, 82, .45); } 70%, 100% { box-shadow: 0 0 0 .5rem rgba(13, 107, 82, 0); } }
+@keyframes head-lift { to { box-shadow: 0 10px 24px -18px rgba(43, 27, 33, .45); } }
+
+.enter > * { animation: rise .7s var(--ease) both; }
+.enter > *:nth-child(2) { animation-delay: .06s; }
+.enter > *:nth-child(3) { animation-delay: .12s; }
+.enter > *:nth-child(4) { animation-delay: .18s; }
+.enter > *:nth-child(5) { animation-delay: .24s; }
+.enter > *:nth-child(n+6) { animation-delay: .3s; }
+.enter-late { animation: settle .9s var(--ease) .15s both; }
+
+/* The live "open" dot breathes; a closed salon's dot stays still. */
+.hero_status.is-open span { animation: pulse-ring 2.4s ease-out infinite; }
+
+.pricing_row { transition: background-color 150ms ease; border-radius: var(--r-sm); }
+.pricing_row:hover { background: rgba(255, 255, 255, .7); }
+
+@supports (animation-timeline: view()) {
+  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 5% entry 45%; }
+}
+@supports (animation-timeline: scroll()) {
+  .site-head { animation: head-lift linear both; animation-timeline: scroll(); animation-range: 0 140px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
   .button:active, .btn:active, .btn-primary:active { transform: none; }
 }

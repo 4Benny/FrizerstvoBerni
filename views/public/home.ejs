@@ -35,29 +35,6 @@
       ? { first: DAY_GENITIVE[openDays[0].day], last: DAY_GENITIVE[openDays[openDays.length - 1].day] }
       : null;
 
-  // The week in one line for the footer. Days sharing the same hours are listed
-  // together even when they are not next to each other, which is how a salon
-  // writes it: "pon., sre. in pet. 08:00 – 14:00, tor. in čet. 08:00 – 18:00".
-  const weekSummary = (function () {
-    const runs = [];
-    hours.forEach(function (d) {
-      if (d.mode === 'closed') return;
-      const same = runs.find(function (r) { return r.label === d.label; });
-      if (same) same.days.push(d);
-      else runs.push({ label: d.label, days: [d] });
-    });
-    const short = function (d) { return d.name.slice(0, 3).toLowerCase() + '.'; };
-    return runs
-      .map(function (r) {
-        const names = r.days.map(short);
-        const joined =
-          names.length === 1
-            ? names[0]
-            : names.slice(0, -1).join(', ') + ' in ' + names[names.length - 1];
-        return joined + ' ' + r.label;
-      })
-      .join(', ');
-  })();
 
   // Services carry their category in the description; group by it so both the
   // service cards and the price list read the way the salon writes them.
@@ -102,9 +79,16 @@
   const priceId = hasCards ? 'cenik' : 'services';
 
   const icons = {
-    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
-    phone: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>',
-    menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+    phone: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>',
+    menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>',
+    link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>',
+    car: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM7 19v1.5M17 19v1.5M5 11h14"/></svg>',
   };
 %><!doctype html>
 <html lang="sl">
@@ -172,7 +156,7 @@
   <section id="home">
     <div class="padding-global"><div class="container-large"><div class="padding-section-large">
       <div class="hero">
-        <div class="hero_content">
+        <div class="hero_content enter">
           <h1><%= settings.hero_heading || settings.salon_name %></h1>
           <% if (settings.slogan) { %>
             <p class="text-size-large text-color-muted">
@@ -220,7 +204,7 @@
         </div>
         <% if (heroImage) { %>
           <div>
-            <figure class="hero_image<%= settings.hero_image_url ? ' is-photo' : '' %>">
+            <figure class="enter-late hero_image<%= settings.hero_image_url ? ' is-photo' : '' %>">
               <img src="<%= heroImage %>" alt="<%= settings.salon_name %>" fetchpriority="high">
             </figure>
           </div>
@@ -253,7 +237,7 @@
     <section id="about">
       <div class="padding-global"><div class="container-large"><div class="padding-section-large">
         <div class="about_grid">
-          <div class="heading-info">
+          <div class="heading-info reveal">
             <h2>O nas</h2>
           </div>
           <div class="prose">
@@ -275,7 +259,7 @@
   <% if (hasCards) { %>
     <section id="services">
       <div class="padding-global"><div class="container-large"><div class="padding-section-large">
-        <div class="heading-info">
+        <div class="heading-info reveal">
           <h2><%= cards.map(function (c) { return c.title; }).join(', ') %></h2>
           <%
             // The categories the three cards do not cover, named so a customer
@@ -335,7 +319,7 @@
   <!-- ---------------------------------------------------------- cenik -->
   <section id="<%= priceId %>" class="background-color-alt">
     <div class="padding-global"><div class="container-large"><div class="padding-section-large">
-      <div class="heading-info">
+      <div class="heading-info reveal">
         <h2>Cene in trajanja storitev</h2>
         <% if (services.length) { %>
           <p class="text-color-muted max-width-medium">
@@ -349,7 +333,7 @@
           Za trenutni cenik nas prosim <% if (phoneDigits) { %><a href="tel:<%= phoneDigits %>">pokličite</a><% } else { %>pokličite<% } %>.
         </p>
       <% } else { %>
-        <div class="pricing_list">
+        <div class="pricing_list reveal">
           <% groups.forEach(function (group) { %>
             <% if (group.name) { %><h3 class="pricing_group"><%= group.name %></h3><% } %>
             <ul class="pricing_rows">
@@ -388,12 +372,12 @@
   <section id="kako-poteka">
     <div class="padding-global"><div class="container-large"><div class="padding-section-large">
       <div class="process">
-      <div class="heading-info">
+      <div class="heading-info reveal">
         <h2>Kako poteka naročanje</h2>
       </div>
       <div>
       <% if (bookingEnabled) { %>
-        <ol class="process_list">
+        <ol class="process_list reveal">
           <li class="process_item">
             <div class="process_number">1</div>
             <h3>Izberete storitev</h3>
@@ -445,77 +429,83 @@
   <!-- ------------------------------------- delovni čas in kontakt -->
   <section id="contact" class="background-color-alt">
     <div class="padding-global"><div class="container-large"><div class="padding-section-large">
-      <div class="heading-info">
+      <div class="heading-info reveal">
         <h2>Odpiralni čas in kontakt</h2>
       </div>
-      <div class="contact_list">
-        <div class="contact_item" id="hours">
-          <div>
-            <h3>Odpiralni čas</h3>
-            <ul class="contact_hours">
-              <% hours.forEach(function (day) { %>
-                <li class="<%= day.isToday ? 'is-today' : '' %>">
-                  <span><%= day.name %></span>
-                  <% if (day.mode === 'closed') { %>
-                    <strong>Zaprto</strong>
-                  <% } else { %>
-                    <strong><%= day.label %></strong>
-                  <% } %>
-                </li>
-              <% }); %>
-            </ul>
-          </div>
+      <div class="contact_grid">
+        <div class="hours_card reveal" id="hours">
+          <h3>Odpiralni čas</h3>
+          <% if (status) { %>
+            <p class="hero_status<%= status.open ? ' is-open' : '' %>"><span aria-hidden="true"></span><%= status.text %></p>
+          <% } %>
+          <ul class="hours_list">
+            <% hours.forEach(function (day) { %>
+              <li class="<%= day.isToday ? 'is-today' : '' %>">
+                <span><%= day.name %><% if (day.isToday) { %> <em>danes</em><% } %></span>
+                <strong><%= day.mode === 'closed' ? 'Zaprto' : day.label %></strong>
+              </li>
+            <% }); %>
+          </ul>
         </div>
 
-        <% if (settings.address || settings.city) { %>
-          <div class="contact_item">
-            <div>
-              <h3>Kje smo</h3>
-              <p><%= settings.address %><% if (settings.address && settings.city) { %><br><% } %><%= settings.city %></p>
-              <% if (settings.location_note) { %>
-                <p class="text-size-small text-color-muted" style="margin-top:.5rem"><%= settings.location_note %></p>
-              <% } %>
-              <% if (settings.map_url) { %>
-                <a class="contact_map" href="<%= settings.map_url %>" target="_blank" rel="noopener">Odprite zemljevid</a>
-              <% } %>
-            </div>
-          </div>
-        <% } %>
-
-        <% if (phoneDigits || settings.email) { %>
-          <div class="contact_item">
-            <div>
-              <h3>Stik</h3>
-              <p>
-                <% if (phoneDigits) { %><a href="tel:<%= phoneDigits %>"><%= settings.phone %></a><% } %>
-                <% if (phoneDigits && settings.email) { %><br><% } %>
-                <% if (settings.email) { %><a href="mailto:<%= settings.email %>"><%= settings.email %></a><% } %>
-              </p>
-              <% if (settings.contact_note) { %>
-                <p class="text-size-small text-color-muted" style="margin-top:.5rem"><%= settings.contact_note %></p>
-              <% } %>
-            </div>
-          </div>
-        <% } %>
-
-        <% if (settings.instagram || settings.facebook || settings.other_link) { %>
-          <div class="contact_item">
-            <div>
-              <h3>Sledite nam</h3>
-              <p class="contact_links">
-                <% if (settings.instagram) { %><a href="<%= settings.instagram %>" target="_blank" rel="noopener">Instagram</a><% } %>
-                <% if (settings.facebook) { %><a href="<%= settings.facebook %>" target="_blank" rel="noopener">Facebook</a><% } %>
-                <% if (settings.other_link) { %>
-                  <a href="<%= settings.other_link %>" target="_blank" rel="noopener"><%= settings.other_link_label || 'Več' %></a>
-                <% } %>
-              </p>
-            </div>
-          </div>
-        <% } %>
+        <ul class="contact_rows reveal">
+          <% if (phoneDigits) { %>
+            <li><a class="contact_row" href="tel:<%= phoneDigits %>">
+              <span class="contact_ic"><%- icons.phone %></span>
+              <span><small>Telefon</small><strong><%= settings.phone %></strong></span>
+            </a></li>
+          <% } %>
+          <% if (settings.email) { %>
+            <li><a class="contact_row" href="mailto:<%= settings.email %>">
+              <span class="contact_ic"><%- icons.mail %></span>
+              <span><small>E-pošta</small><strong><%= settings.email %></strong></span>
+            </a></li>
+          <% } %>
+          <% if (settings.facebook) { %>
+            <li><a class="contact_row" href="<%= settings.facebook %>" target="_blank" rel="noopener">
+              <span class="contact_ic"><%- icons.facebook %></span>
+              <span><small>Facebook</small><strong>Sledite nam na Facebooku</strong></span>
+            </a></li>
+          <% } %>
+          <% if (settings.instagram) { %>
+            <li><a class="contact_row" href="<%= settings.instagram %>" target="_blank" rel="noopener">
+              <span class="contact_ic"><%- icons.instagram %></span>
+              <span><small>Instagram</small><strong>Sledite nam na Instagramu</strong></span>
+            </a></li>
+          <% } %>
+          <% if (settings.other_link) { %>
+            <li><a class="contact_row" href="<%= settings.other_link %>" target="_blank" rel="noopener">
+              <span class="contact_ic"><%- icons.link %></span>
+              <span><small>Povezava</small><strong><%= settings.other_link_label || 'Več' %></strong></span>
+            </a></li>
+          <% } %>
+          <% if (settings.address || settings.city) { %>
+            <li>
+              <% if (settings.map_url) { %><a class="contact_row" href="<%= settings.map_url %>" target="_blank" rel="noopener"><% } else { %><div class="contact_row"><% } %>
+                <span class="contact_ic"><%- icons.pin %></span>
+                <span>
+                  <small>Naslov<% if (settings.map_url) { %> · odprite zemljevid<% } %></small>
+                  <strong><%= [settings.address, settings.city].filter(Boolean).join(', ') %></strong>
+                </span>
+              <% if (settings.map_url) { %></a><% } else { %></div><% } %>
+            </li>
+          <% } %>
+          <% if (settings.location_note) { %>
+            <li><div class="contact_row is-note">
+              <span class="contact_ic"><%- icons.car %></span>
+              <span><small>Kako do nas</small><%= settings.location_note %></span>
+            </div></li>
+          <% } %>
+          <% if (settings.contact_note) { %>
+            <li><div class="contact_row is-note">
+              <span class="contact_ic"><%- icons.info %></span>
+              <span><small>Dobro je vedeti</small><%= settings.contact_note %></span>
+            </div></li>
+          <% } %>
+        </ul>
       </div>
     </div></div></div>
   </section>
-
 
 </main>
 
@@ -531,32 +521,29 @@
           <% } else { %><%= settings.salon_name %><% } %>
         </a>
         <p class="text-color-muted">
-          <% if (settings.address || settings.city) { %>
-            <%= settings.address %><% if (settings.address && settings.city) { %>, <% } %><%= settings.city %><br>
-          <% } %>
-          <% if (weekSummary) { %><%= weekSummary %>.<% } %>
+          <% if (settings.legal_name) { %><%= settings.legal_name %><br><% } %>
+          <% if (settings.address || settings.city) { %><%= [settings.address, settings.city].filter(Boolean).join(', ') %><% } %>
         </p>
       </div>
 
-      <% if (services.length) { %>
-        <div>
-          <div class="site-foot_title">Storitve</div>
-          <ul class="site-foot_links">
-            <% namedGroups.slice(0, 4).forEach(function (g) { %>
-              <li><a href="#<%= priceId %>"><%= g.name %></a></li>
-            <% }); %>
-            <li><a href="#<%= priceId %>">Cenik</a></li>
-          </ul>
-        </div>
-      <% } %>
+      <div>
+        <div class="site-foot_title">Odpiralni čas</div>
+        <ul class="site-foot_hours">
+          <% hours.forEach(function (day) { %>
+            <li class="<%= day.isToday ? 'is-today' : '' %>"><span><%= day.name %></span><span><%= day.mode === 'closed' ? 'Zaprto' : day.label %></span></li>
+          <% }); %>
+        </ul>
+      </div>
 
       <div>
-        <div class="site-foot_title">Strani</div>
-        <ul class="site-foot_links">
-          <% if (bookingEnabled) { %><li><a href="<%= bookHref %>">Naročanje na termin</a></li><% } %>
-          <li><a href="#kako-poteka">Kako poteka naročanje</a></li>
-          <li><a href="#hours">Odpiralni čas</a></li>
-          <li><a href="#contact">Kontakt</a></li>
+        <div class="site-foot_title">Kontakt</div>
+        <ul class="site-foot_links has-icons">
+          <% if (phoneDigits) { %><li><a href="tel:<%= phoneDigits %>"><%- icons.phone %><%= settings.phone %></a></li><% } %>
+          <% if (settings.email) { %><li><a href="mailto:<%= settings.email %>"><%- icons.mail %><%= settings.email %></a></li><% } %>
+          <% if (settings.facebook) { %><li><a href="<%= settings.facebook %>" target="_blank" rel="noopener"><%- icons.facebook %>Facebook</a></li><% } %>
+          <% if (settings.instagram) { %><li><a href="<%= settings.instagram %>" target="_blank" rel="noopener"><%- icons.instagram %>Instagram</a></li><% } %>
+          <% if (settings.map_url) { %><li><a href="<%= settings.map_url %>" target="_blank" rel="noopener"><%- icons.pin %>Zemljevid</a></li><% } %>
+          <% if (bookingEnabled) { %><li><a href="<%= bookHref %>"><%- icons.calendar %>Naročanje na termin</a></li><% } %>
         </ul>
       </div>
     </div>
