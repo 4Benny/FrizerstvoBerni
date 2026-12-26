@@ -25,8 +25,10 @@ uporablja imena domene, zato se spremenita samo DNS in nginx.
 
 **Stanje 26. 12. 2026: selitev je končana.** Vsi koraki so narejeni: zapis je
 Proxied, salon.dormy.si preusmerja, strežnik ima novo kodo in potrdilo Let's
-Encrypt za salon.studentko.si (staro za salon.dormy.si ostane, ni v rabi). Pri
-vsakem ponovnem certbotu (obnova gre samodejno) zapisa ni treba spreminjati.
+Encrypt za salon.studentko.si (staro za salon.dormy.si ostane, ni v rabi).
+Samodejna obnova potrdila prek Cloudflare morda ne uspe; stran zaradi načina
+Full kljub temu deluje naprej. Če želite potrdilo obnoviti ročno, zapis za nekaj
+minut preklopite na DNS only, zaženite `sudo certbot renew` in ga vrnite na Proxied.
 
 1. **Cloudflare, zona `studentko.si` → DNS:** zapis `A`, ime `salon`, vrednost
    `193.122.61.104`, najprej **DNS only** (siv oblaček), da certbot lahko
