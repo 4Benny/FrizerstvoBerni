@@ -18,6 +18,30 @@ Aplikacija teče na brezplačnem strežniku Oracle Cloud in je dosegljiva na
 | Nastavitve | `/etc/salon.env` (SMS je še na `log`) |
 | Telemach | certifikat gre v `/opt/salon/secrets/`, potem po [GOLIVE.md](../GOLIVE.md) |
 
+## Selitev na salon.studentko.si (decembra 2026)
+
+Stran se seli s `salon.dormy.si` na **`salon.studentko.si`**. Koda nikjer ne
+uporablja imena domene, zato se spremenita samo DNS in nginx.
+
+1. **Cloudflare, zona `studentko.si` → DNS:** zapis `A`, ime `salon`, vrednost
+   `193.122.61.104`, najprej **DNS only** (siv oblaček), da certbot lahko
+   preveri domeno.
+2. **Na strežniku** (nova koda in nova domena v enem koraku; skripta je
+   idempotentna in ničesar ne izbriše):
+   ```bash
+   ssh -i ~/.ssh/salon_oracle ubuntu@193.122.61.104
+   sudo -u salon git -C /opt/salon/app pull
+   sudo DOMAIN=salon.studentko.si bash /opt/salon/app/deploy/setup.sh
+   ```
+   Na vprašanje o potrdilu Let's Encrypt odgovorite `d`.
+3. **Cloudflare:** zapis `salon` v `studentko.si` preklopite na **Proxied**
+   (oranžen oblaček), kot je bil na dormy.
+4. **Stara domena:** zona `dormy.si` → Rules → Redirect Rules → nova statična
+   preusmeritev `salon.dormy.si/*` → `https://salon.studentko.si/${1}`, 301,
+   ohrani poizvedbo. Shranjene povezave in zaznamki tako še delujejo.
+5. Preverite `https://salon.studentko.si` in `/login`, nato v tej datoteki in v
+   README zamenjajte `salon.dormy.si` z novo domeno.
+
 ## Požarni zid
 
 Vrata 22, 80 in 443 so odprta na dveh mestih in obe morata ostati:
