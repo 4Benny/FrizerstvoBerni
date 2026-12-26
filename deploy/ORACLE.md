@@ -1,7 +1,7 @@
 # Trenutna namestitev: Oracle Cloud (Always Free) + Cloudflare
 
 Aplikacija teče na brezplačnem strežniku Oracle Cloud in je dosegljiva na
-<https://salon.dormy.si>. Postavljena je bila 30. 9. 2026 s skripto
+<https://salon.studentko.si> (prej salon.dormy.si, ki zdaj preusmerja sem). Postavljena je bila 30. 9. 2026 s skripto
 `deploy/setup.sh`, torej točno tako, kot opisuje [SETUP.md](../SETUP.md).
 
 | Kaj | Vrednost |
@@ -10,7 +10,7 @@ Aplikacija teče na brezplačnem strežniku Oracle Cloud in je dosegljiva na
 | Regija | Germany Central (Frankfurt), `eu-frankfurt-1` |
 | Instanca | `salon`, oblika `VM.Standard.E2.1.Micro` (Always Free), Ubuntu 24.04 |
 | Javni IP | `193.122.61.104` — **rezerviran**, se ne spremeni (to je IP za Telemach) |
-| Domena | `salon.dormy.si` (Cloudflare, zona `dormy.si`, A zapis na zgornji IP) |
+| Domena | `salon.studentko.si` (Cloudflare, zona `studentko.si`, A zapis na zgornji IP, Proxied; SSL način Full). `salon.dormy.si` je preusmeritev 301 (Redirect Rule v zoni dormy.si) |
 | HTTPS | Let's Encrypt prek certbota, samodejno podaljševanje |
 | Prijava | `ssh -i ~/.ssh/salon_oracle ubuntu@193.122.61.104` (ključ na razvojnem računalniku) |
 | Koda | `/opt/salon/app` (git, veja `main`) |
@@ -22,6 +22,12 @@ Aplikacija teče na brezplačnem strežniku Oracle Cloud in je dosegljiva na
 
 Stran se seli s `salon.dormy.si` na **`salon.studentko.si`**. Koda nikjer ne
 uporablja imena domene, zato se spremenita samo DNS in nginx.
+
+**Stanje 26. 12. 2026:** koraki 1, 3 in 4 so narejeni (DNS zapis je Proxied,
+preusmeritev s salon.dormy.si deluje), stran se že odpira na novi domeni. Ker je
+Cloudflare v načinu Full, deluje tudi s starim potrdilom na strežniku. **Ostane
+korak 2** (nova koda in potrdilo za novo ime); pred certbotom zapis začasno
+preklopite na DNS only in ga potem vrnite na Proxied.
 
 1. **Cloudflare, zona `studentko.si` → DNS:** zapis `A`, ime `salon`, vrednost
    `193.122.61.104`, najprej **DNS only** (siv oblaček), da certbot lahko
